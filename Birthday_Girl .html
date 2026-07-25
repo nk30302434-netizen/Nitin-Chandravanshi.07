@@ -1,0 +1,483 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Background Photo Set Up */
+        body {
+            background: url('https://i.ibb.co/27V0PGTL/IMG-20260725-WA0001.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Dark Overlay for main screen */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Halka dark taaki photo visible rahe */
+            z-index: 1;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 500px;
+        }
+
+        .photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .title span {
+            display: block;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ff4d6d;
+        }
+
+        .typing {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff758f;
+        }
+
+        /* Fixed Popup Modal (Background Photo Hategi Nahi Ab) */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25); /* Isse piche ki photo clearly dikhegi */
+            backdrop-filter: blur(4px); /* Light blur effect */
+            display: none; /* JS isko display flex karega */
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Popup Letter Card */
+        .letter {
+            background: rgba(255, 255, 255, 0.9); /* Translucent White Card */
+            color: #333;
+            padding: 30px 25px;
+            border-radius: 20px;
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .letter h2 {
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+        }
+
+        .letter p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        #close {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        #close:hover {
+            color: #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles"></div>
+    <div class="overlay"></div>
+
+    <section class="hero">
+        <!-- Circle Photo -->
+        <img src="https://i.ibb.co/27V0PGTL/IMG-20260725-WA0001.jpg" class="photo" alt="Birthday Photo">
+
+        <h3>For My Favorite Person ❤️</h3>
+
+        <h1 class="title">
+            Happy Birthday
+            <span>Snehu ❤️</span>
+        </h1>
+
+        <p class="typing">"You're an amazing partner...."</p>
+
+        <button id="openLetter">💌 Read My Letter</button>
+        <button id="playMusic">🎵 Play Music</button>
+    </section>
+
+    <!-- Popup Section -->
+    <div class="popup" id="popup">
+        <div class="letter">
+            <span id="close">&times;</span>
+            <h2>Happy Birthday ❤️</h2>
+            <p>
+                Happy Birthday Snehu! 🎉🎂 First of all, I am so so sorry for not talking to you for so many days. 🥺🙏 Please forgive me! 🙈✨ You mean a lot to me, and I couldn't miss wishing you on your special day. 💖👑 I wish you all the happiness, joy, and success in the world. 🌟✨ May this year bring you endless smiles and amazing moments. 😊🌈 Happy Birthday my sweet friend! 🥳🎈
+            </p>
+        </div>
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://files.catbox.moe/u5d9fz.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<style>*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+    height:100vh;
+    color:white;
+}
+
+.hero{
+    position:relative;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:url("https://i.ibb.co/27V0PGTL/IMG-20260725-WA0001.jpg") center center/cover no-repeat;
+    z-index:2;
+}
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(2px);
+    z-index:1;
+}
+
+.photo{
+    position:relative;
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    border:4px solid #fff;
+    object-fit:cover;
+    z-index:3;
+    box-shadow:0 0 35px hotpink;
+    animation:glow 2s infinite alternate;
+}
+
+h3{
+    position:relative;
+    margin-top:15px;
+    font-size:22px;
+    z-index:3;
+    animation:fadeDown 1.5s;
+}
+
+.title{
+    position:relative;
+    font-size:55px;
+    font-family:'Great Vibes',cursive;
+    z-index:3;
+    text-align:center;
+    text-shadow:0 0 25px hotpink;
+    animation:zoomIn 1.5s;
+}
+
+.title span{
+    display:block;
+    color:#ff4f9f;
+}
+
+.typing{
+    position:relative;
+    margin-top:15px;
+    font-size:18px;
+    white-space:nowrap;
+    overflow:hidden;
+    border-right:3px solid white;
+    width:0;
+    z-index:3;
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+    max-width:fit-content;
+    animation:typing 5s steps(35,end) forwards, blink .7s infinite;
+}
+
+button{
+    position:relative;
+    margin-top:20px;
+    padding:12px 30px;
+    font-size:16px;
+    border:none;
+    border-radius:35px;
+    cursor:pointer;
+    background:#ff2f7d;
+    color:white;
+    z-index:3;
+    transition:.3s;
+    box-shadow:0 0 20px #ff2f7d;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+/* Floating Hearts Layer (Sabse Aage) */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.heart-particle {
+    position: absolute;
+    bottom: -30px;
+    color: #ff2f7d;
+    font-size: 24px;
+    user-select: none;
+    animation: heartUp linear forwards;
+}
+
+@keyframes heartUp {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* FIXED POPUP: Photo piche se gayab nahi hogi */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0, 0, 0, 0.35); /* Halka dark filter */
+    backdrop-filter: blur(5px); /* Background photo ache se dikhne ke liye blur */
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+/* Glassmorphism Effect Card */
+.letter{
+    background: rgba(255, 255, 255, 0.92); /* Translucent White */
+    color:#333;
+    padding:30px;
+    width:90%;
+    max-width:500px;
+    border-radius:20px;
+    animation:popup .5s;
+    position:relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.letter h2{
+    text-align:center;
+    color:#ff2f7d;
+    margin-bottom:15px;
+}
+
+.letter p{
+    line-height:1.8;
+    font-size:16px;
+}
+
+#close{
+    position:absolute;
+    right:18px;
+    top:10px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+@keyframes typing{
+    to{ width:100%; }
+}
+
+@keyframes blink{
+    50%{ border-color:transparent; }
+}
+
+@keyframes glow{
+    from{ box-shadow:0 0 15px hotpink; }
+    to{ box-shadow:0 0 35px deeppink; }
+}
+
+@keyframes fadeDown{
+    from{ opacity:0; transform:translateY(-30px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+@keyframes zoomIn{
+    from{ opacity:0; transform:scale(.5); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+@keyframes popup{
+    from{ transform:scale(.5); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+}
+</style><script>const popup = document.getElementById("popup");
+const openLetter = document.getElementById("openLetter");
+const close = document.getElementById("close");
+const music = document.getElementById("music");
+const playBtn = document.getElementById("playMusic");
+
+let isPlaying = false;
+
+// Open Letter (Aur Saath Me Music Bhi Auto-Play Hoga)
+openLetter.addEventListener("click", () => {
+    popup.style.display = "flex";
+    
+    // Auto-play music when opening letter
+    if (!isPlaying) {
+        music.play().then(() => {
+            playBtn.innerHTML = "⏸ Pause Music";
+            isPlaying = true;
+        }).catch(err => console.log("Autoplay blocked by browser:", err));
+    }
+});
+
+// Close Letter
+close.addEventListener("click", () => {
+    popup.style.display = "none";
+});
+
+// Close outside click
+window.addEventListener("click", (e) => {
+    if (e.target === popup) {
+        popup.style.display = "none";
+    }
+});
+
+// Play/Pause Music Button Toggle
+playBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (isPlaying) {
+        music.pause();
+        playBtn.innerHTML = "🎵 Play Music";
+        isPlaying = false;
+    } else {
+        music.play();
+        playBtn.innerHTML = "⏸ Pause Music";
+        isPlaying = true;
+    }
+});
+
+// Floating Hearts Engine
+const particles = document.getElementById("particles");
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart-particle");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 95 + "vw";
+    
+    // Dynamic Size & Speed
+    const duration = Math.random() * 3 + 4; // 4s - 7s
+    const size = Math.random() * 15 + 15;  // 15px - 30px
+    
+    heart.style.animationDuration = duration + "s";
+    heart.style.fontSize = size + "px";
+
+    particles.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
+}
+
+setInterval(createHeart, 300);
+</script>
